@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="b269OAWLP-0OVpBViS7N">
+    <mxGraphModel dx="1836" dy="1012" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart LR\n    %% Palette de couleurs pastel demandée\n    classDef crise fill:#FFCDD2,stroke:#E57373,stroke-width:2.5px,color:#000,rx:8,ry:8;\n    classDef alerte fill:#BBDEFB,stroke:#64B5F6,stroke-width:2.5px,color:#000,rx:8,ry:8;\n    classDef journal fill:#FFF9C4,stroke:#FBC02D,stroke-width:2.5px,color:#000,rx:8,ry:8;\n    classDef export fill:#C8E6C9,stroke:#81C784,stroke-width:2.5px,color:#000,rx:8,ry:8;\n    classDef suivi fill:#FFE0B2,stroke:#FFB74D,stroke-width:2.5px,color:#000,rx:8,ry:8;\n    classDef profil fill:#B2DFDB,stroke:#4DB6AC,stroke-width:2.5px,color:#000,rx:8,ry:8;\n\n    %% Définition des 6 Bounded Contexts\n    BC_CRISE[\&quot;&lt;b&gt;GESTION DE CRISE&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Core Domain&lt;/i&gt;&lt;br/&gt;───────────────&lt;br/&gt;• Mode crise &amp; chronomètre&lt;br/&gt;• Consignes d&#39;urgence\&quot;]:::crise\n\n    BC_PROFIL[\&quot;&lt;b&gt;GESTION DU PROFIL &amp; CONTACTS&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Supporting Domain&lt;/i&gt;&lt;br/&gt;───────────────&lt;br/&gt;• Profil médical &amp; allergies&lt;br/&gt;• Contact de confiance\&quot;]:::profil\n\n    BC_SUIVI[\&quot;&lt;b&gt;SUIVI QUOTIDIEN&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Core Domain&lt;/i&gt;&lt;br/&gt;───────────────&lt;br/&gt;• Symptômes &amp; observance&lt;br/&gt;• Facteurs d&#39;exposition\&quot;]:::suivi\n\n    BC_JOURNAL[\&quot;&lt;b&gt;JOURNAL DE CRISES&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Core / Supporting Domain&lt;/i&gt;&lt;br/&gt;───────────────&lt;br/&gt;• Bilan de crise &amp; soins pris&lt;br/&gt;• Sévérité &amp; déclencheurs\&quot;]:::journal\n\n    BC_ALERTE[\&quot;&lt;b&gt;ALERTE &amp; SECOURS&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Supporting Domain&lt;/i&gt;&lt;br/&gt;───────────────&lt;br/&gt;• Message auto &amp; GPS&lt;br/&gt;• Envoi proche / 15-112\&quot;]:::alerte\n\n    BC_EXPORT[\&quot;&lt;b&gt;EXPORT &amp; PARTAGE MÉDICAL&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Supporting Domain&lt;/i&gt;&lt;br/&gt;───────────────&lt;br/&gt;• Génération rapport PDF&lt;br/&gt;• Téléchargement &amp; envoi\&quot;]:::export\n\n    %% Relations Upstream (U) -&gt; Downstream (D) sans croisement\n    BC_CRISE --&gt;|\&quot;&lt;b&gt;[U] → [ACL] [D]&lt;/b&gt;&lt;br/&gt;Session clôturée\&quot;| BC_JOURNAL\n    BC_CRISE --&gt;|\&quot;&lt;b&gt;[U] Customer / Supplier [D]&lt;/b&gt;&lt;br/&gt;Déclenche alerte\&quot;| BC_ALERTE\n\n    BC_PROFIL --&gt;|\&quot;&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&lt;br/&gt;Contact &amp; infos vitales\&quot;| BC_ALERTE\n    BC_PROFIL --&gt;|\&quot;&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&lt;br/&gt;Profil &amp; destinataire\&quot;| BC_EXPORT\n\n    BC_JOURNAL --&gt;|\&quot;&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&lt;br/&gt;Historique des crises\&quot;| BC_EXPORT\n    BC_SUIVI --&gt;|\&quot;&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&lt;br/&gt;Historique quotidien\&quot;| BC_EXPORT&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="f3ok8ADm4SsknQyWtMif-14">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;GESTION DE CRISE&lt;/b&gt;&#xa;&lt;i&gt;Core Domain&lt;/i&gt;&#xa;───────────────&#xa;• Mode crise &amp; chronomètre&#xa;• Consignes d&#39;urgence" mermaidId="n:BC_CRISE" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#FFCDD2;strokeColor=#E57373;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;GESTION DE CRISE&lt;/b&gt;&#xa;&lt;i&gt;Core Domain&lt;/i&gt;&#xa;───────────────&#xa;• Mode crise &amp; chronomètre&#xa;• Consignes d&#39;urgence" id="f3ok8ADm4SsknQyWtMif-15">
+          <mxCell parent="f3ok8ADm4SsknQyWtMif-14" style="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#FFCDD2;strokeColor=#E57373;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="213" width="152" x="30" y="376" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;GESTION DU PROFIL &amp; CONTACTS&lt;/b&gt;&#xa;&lt;i&gt;Supporting Domain&lt;/i&gt;&#xa;───────────────&#xa;• Profil médical &amp; allergies&#xa;• Contact de confiance" mermaidId="n:BC_PROFIL" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#B2DFDB;strokeColor=#4DB6AC;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;GESTION DU PROFIL &amp; CONTACTS&lt;/b&gt;&#xa;&lt;i&gt;Supporting Domain&lt;/i&gt;&#xa;───────────────&#xa;• Profil médical &amp; allergies&#xa;• Contact de confiance" id="f3ok8ADm4SsknQyWtMif-16">
+          <mxCell parent="f3ok8ADm4SsknQyWtMif-14" style="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#B2DFDB;strokeColor=#4DB6AC;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="152" x="30" y="646" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;SUIVI QUOTIDIEN&lt;/b&gt;&#xa;&lt;i&gt;Core Domain&lt;/i&gt;&#xa;───────────────&#xa;• Symptômes &amp; observance&#xa;• Facteurs d&#39;exposition" mermaidId="n:BC_SUIVI" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#FFE0B2;strokeColor=#FFB74D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;SUIVI QUOTIDIEN&lt;/b&gt;&#xa;&lt;i&gt;Core Domain&lt;/i&gt;&#xa;───────────────&#xa;• Symptômes &amp; observance&#xa;• Facteurs d&#39;exposition" id="f3ok8ADm4SsknQyWtMif-17">
+          <mxCell parent="f3ok8ADm4SsknQyWtMif-14" style="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#FFE0B2;strokeColor=#FFB74D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="213" width="152" x="529" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;JOURNAL DE CRISES&lt;/b&gt;&lt;br&gt;&lt;i&gt;Supporting Domain&lt;/i&gt;&lt;br&gt;───────────────&lt;br&gt;• Bilan de crise &amp;amp; soins pris&lt;br&gt;• Sévérité &amp;amp; déclencheurs" mermaidId="n:BC_JOURNAL" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#FFF9C4;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;JOURNAL DE CRISES&lt;/b&gt;&#xa;&lt;i&gt;Core / Supporting Domain&lt;/i&gt;&#xa;───────────────&#xa;• Bilan de crise &amp; soins pris&#xa;• Sévérité &amp; déclencheurs" id="f3ok8ADm4SsknQyWtMif-18">
+          <mxCell parent="f3ok8ADm4SsknQyWtMif-14" style="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#FFF9C4;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="152" x="521" y="283" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;ALERTE &amp; SECOURS&lt;/b&gt;&#xa;&lt;i&gt;Supporting Domain&lt;/i&gt;&#xa;───────────────&#xa;• Message auto &amp; GPS&#xa;• Envoi proche / 15-112" mermaidId="n:BC_ALERTE" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#BBDEFB;strokeColor=#64B5F6;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;ALERTE &amp; SECOURS&lt;/b&gt;&#xa;&lt;i&gt;Supporting Domain&lt;/i&gt;&#xa;───────────────&#xa;• Message auto &amp; GPS&#xa;• Envoi proche / 15-112" id="f3ok8ADm4SsknQyWtMif-19">
+          <mxCell parent="f3ok8ADm4SsknQyWtMif-14" style="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#BBDEFB;strokeColor=#64B5F6;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="213" width="152" x="512" y="557" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;EXPORT &amp; PARTAGE MÉDICAL&lt;/b&gt;&#xa;&lt;i&gt;Supporting Domain&lt;/i&gt;&#xa;───────────────&#xa;• Génération rapport PDF&#xa;• Téléchargement &amp; envoi" mermaidId="n:BC_EXPORT" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#C8E6C9;strokeColor=#81C784;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;EXPORT &amp; PARTAGE MÉDICAL&lt;/b&gt;&#xa;&lt;i&gt;Supporting Domain&lt;/i&gt;&#xa;───────────────&#xa;• Génération rapport PDF&#xa;• Téléchargement &amp; envoi" id="f3ok8ADm4SsknQyWtMif-20">
+          <mxCell parent="f3ok8ADm4SsknQyWtMif-14" style="html=1;whiteSpace=wrap;strokeWidth=2.5;fillColor=#C8E6C9;strokeColor=#81C784;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="255" width="152" x="930" y="272" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;[U] → [ACL] [D]&lt;/b&gt;&#xa;Session clôturée" mermaidId="e:BC_CRISE-&gt;BC_JOURNAL#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.35;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="&lt;b&gt;[U] → [ACL] [D]&lt;/b&gt;&#xa;Session clôturée" id="f3ok8ADm4SsknQyWtMif-21">
+          <mxCell edge="1" parent="f3ok8ADm4SsknQyWtMif-14" source="f3ok8ADm4SsknQyWtMif-15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.35;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="f3ok8ADm4SsknQyWtMif-18">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="202" y="450" />
+                <mxPoint x="202" y="400" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;[U] Customer / Supplier [D]&lt;/b&gt;&#xa;Déclenche alerte" mermaidId="e:BC_CRISE-&gt;BC_ALERTE#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.65;entryX=0;entryY=0.35;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="&lt;b&gt;[U] Customer / Supplier [D]&lt;/b&gt;&#xa;Déclenche alerte" id="f3ok8ADm4SsknQyWtMif-22">
+          <mxCell edge="1" parent="f3ok8ADm4SsknQyWtMif-14" source="f3ok8ADm4SsknQyWtMif-15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.65;entryX=0;entryY=0.35;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="f3ok8ADm4SsknQyWtMif-19">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="202" y="514" />
+                <mxPoint x="202" y="598" />
+                <mxPoint x="492" y="598" />
+                <mxPoint x="492" y="631" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&#xa;Contact &amp; infos vitales" mermaidId="e:BC_PROFIL-&gt;BC_ALERTE#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.35;entryX=0;entryY=0.65;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&#xa;Contact &amp; infos vitales" id="f3ok8ADm4SsknQyWtMif-23">
+          <mxCell edge="1" parent="f3ok8ADm4SsknQyWtMif-14" source="f3ok8ADm4SsknQyWtMif-16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.35;entryX=0;entryY=0.65;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="f3ok8ADm4SsknQyWtMif-19">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="202" y="727" />
+                <mxPoint x="202" y="695" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&#xa;Profil &amp; destinataire" mermaidId="e:BC_PROFIL-&gt;BC_EXPORT#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.65;entryX=0;entryY=0.73;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&#xa;Profil &amp; destinataire" id="f3ok8ADm4SsknQyWtMif-24">
+          <mxCell edge="1" parent="f3ok8ADm4SsknQyWtMif-14" source="f3ok8ADm4SsknQyWtMif-16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.65;entryX=0;entryY=0.73;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="f3ok8ADm4SsknQyWtMif-20">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="202" y="799" />
+                <mxPoint x="202" y="831" />
+                <mxPoint x="347" y="831" />
+                <mxPoint x="806" y="831" />
+                <mxPoint x="910" y="831" />
+                <mxPoint x="910" y="459" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&#xa;Historique des crises" mermaidId="e:BC_JOURNAL-&gt;BC_EXPORT#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&#xa;Historique des crises" id="f3ok8ADm4SsknQyWtMif-25">
+          <mxCell edge="1" parent="f3ok8ADm4SsknQyWtMif-14" source="f3ok8ADm4SsknQyWtMif-18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="f3ok8ADm4SsknQyWtMif-20">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&#xa;Historique quotidien" mermaidId="e:BC_SUIVI-&gt;BC_EXPORT#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.27;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="&lt;b&gt;[U] OHS / PL [D]&lt;/b&gt;&#xa;Historique quotidien" id="f3ok8ADm4SsknQyWtMif-26">
+          <mxCell edge="1" parent="f3ok8ADm4SsknQyWtMif-14" source="f3ok8ADm4SsknQyWtMif-17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.27;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="f3ok8ADm4SsknQyWtMif-20">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="910" y="136" />
+                <mxPoint x="910" y="341" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

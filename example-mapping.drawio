@@ -1,0 +1,582 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="jzKNY3fY3Dfj8AhT3hOT">
+    <mxGraphModel dx="4385" dy="1948" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TB\n    %% Couleurs standard Example Mapping\n    classDef story fill:#FFF59D,stroke:#FBC02D,color:#000,stroke-width:2px,font-weight:bold;\n    classDef rule fill:#90CAF9,stroke:#1976D2,color:#000,stroke-width:2px,font-weight:bold;\n    classDef example fill:#A5D6A7,stroke:#388E3C,color:#000,stroke-width:1.5px;\n    classDef question fill:#EF9A9A,stroke:#D32F2F,color:#000,stroke-width:2px,stroke-dasharray: 5 5;\n\n    %% USER STORY (JAUNE)\n    US[\&quot;🟨 USER STORY&lt;br/&gt;En tant que patient asthmatique,&lt;br/&gt;je veux déclencher un mode crise avec chrono,&lt;br/&gt;consignes, alerte rapide et journalisation&lt;br/&gt;afin d&#39;être guidé et suivi en urgence.\&quot;]:::story\n\n    %% COLONNE 1 : RULE 1\n    subgraph COL1 [\&quot; \&quot;]\n        direction TB\n        R1[\&quot;🟦 RULE 1 : Déclenchement immédiat&lt;br/&gt;Le déclenchement lance automatiquement&lt;br/&gt;le chrono et affiche les consignes.\&quot;]:::rule\n        EX1_1[\&quot;🟩 EXEMPLE 1.1 (Nominal)&lt;br/&gt;Given : Le patient est sur l&#39;écran d&#39;accueil&lt;br/&gt;When : Il appuie sur &#39;Mode Crise&#39;&lt;br/&gt;Then : Une session crise démarre, le chrono part&lt;br/&gt;de 00:00 et les consignes s&#39;affichent.\&quot;]:::example\n        EX1_2[\&quot;🟩 EXEMPLE 1.2 (Doublon)&lt;br/&gt;Given : Une session de crise est déjà active&lt;br/&gt;When : Le patient rappuie sur &#39;Mode Crise&#39;&lt;br/&gt;Then : La session en cours reste affichée&lt;br/&gt;sans réinitialiser le chronomètre.\&quot;]:::example\n        Q1[\&quot;🟥 QUESTION 1&lt;br/&gt;Que faire si le patient est trop essoufflé ?&lt;br/&gt;(Déclenchement vocal ou widget verrouillé ?)\&quot;]:::question\n\n        R1 --&gt; EX1_1 --&gt; EX1_2 --&gt; Q1\n    end\n\n    %% COLONNE 2 : RULE 2\n    subgraph COL2 [\&quot; \&quot;]\n        direction TB\n        R2[\&quot;🟦 RULE 2 : Alerte d&#39;urgence&lt;br/&gt;Le patient peut envoyer un message&lt;br/&gt;pré-rédigé à son contact ou aux secours.\&quot;]:::rule\n        EX2_1[\&quot;🟩 EXEMPLE 2.1 (Personne de confiance)&lt;br/&gt;Given : Une session crise est active et un contact est défini&lt;br/&gt;When : Le patient clique sur &#39;Alerter mon proche&#39;&lt;br/&gt;Then : Un SMS auto avec position GPS est envoyé.\&quot;]:::example\n        EX2_2[\&quot;🟩 EXEMPLE 2.2 (Appel/SMS Secours)&lt;br/&gt;Given : Le chrono dépasse 5 min sans amélioration&lt;br/&gt;When : Le patient valide l&#39;alerte secours&lt;br/&gt;Then : L&#39;appel/SMS au 15 ou 112 est déclenché.\&quot;]:::example\n        Q2[\&quot;🟥 QUESTION 2&lt;br/&gt;Comment gérer l&#39;envoi si le patient&lt;br/&gt;n&#39;a pas de réseau mobile ou de GPS ?\&quot;]:::question\n\n        R2 --&gt; EX2_1 --&gt; EX2_2 --&gt; Q2\n    end\n\n    %% COLONNE 3 : RULE 3\n    subgraph COL3 [\&quot; \&quot;]\n        direction TB\n        R3[\&quot;🟦 RULE 3 : Saisie des soins &amp; symptômes&lt;br/&gt;Le patient peut renseigner traitements,&lt;br/&gt;symptômes/sévérité et causes possibles.\&quot;]:::rule\n        EX3_1[\&quot;🟩 EXEMPLE 3.1 (Saisie complète)&lt;br/&gt;Given : La session crise est ouverte&lt;br/&gt;When : Il sélectionne &#39;Ventoline (2 bouffées)&#39;,&lt;br/&gt;&#39;Sifflement (Sévère)&#39; et &#39;Pollen&#39;&lt;br/&gt;Then : Les données sont liées à la session.\&quot;]:::example\n        EX3_2[\&quot;🟩 EXEMPLE 3.2 (Saisie partielle)&lt;br/&gt;Given : Le patient est en détresse respiratoire&lt;br/&gt;When : Il renseigne uniquement son traitement&lt;br/&gt;Then : L&#39;application accepte la saisie partielle.\&quot;]:::example\n        Q3[\&quot;🟥 QUESTION 3&lt;br/&gt;La saisie doit-elle être autorisée&lt;br/&gt;après la clôture de la crise (à froid) ?\&quot;]:::question\n\n        R3 --&gt; EX3_1 --&gt; EX3_2 --&gt; Q3\n    end\n\n    %% COLONNE 4 : RULE 4\n    subgraph COL4 [\&quot; \&quot;]\n        direction TB\n        R4[\&quot;🟦 RULE 4 : Clôture &amp; Historique&lt;br/&gt;Finir la crise arrête le chrono et&lt;br/&gt;enregistre la session complète.\&quot;]:::rule\n        EX4_1[\&quot;🟩 EXEMPLE 4.1 (Fin normale)&lt;br/&gt;Given : Une crise dure depuis 06 min 30 s&lt;br/&gt;When : Le patient clique sur &#39;Fin de crise&#39;&lt;br/&gt;Then : Le chrono s&#39;arrête à 06:30 et la session&lt;br/&gt;est enregistrée dans l&#39;historique.\&quot;]:::example\n        EX4_2[\&quot;🟩 EXEMPLE 4.2 (Fermeture app)&lt;br/&gt;Given : Une crise est en cours&lt;br/&gt;When : L&#39;application est fermée ou en arrière-plan&lt;br/&gt;Then : Le chrono continue de tourner.\&quot;]:::example\n        Q4[\&quot;🟥 QUESTION 4&lt;br/&gt;Faut-il une confirmation avant de clôturer&lt;br/&gt;pour éviter un appui accidentel ?\&quot;]:::question\n\n        R4 --&gt; EX4_1 --&gt; EX4_2 --&gt; Q4\n    end\n\n    US --&gt; R1\n    US --&gt; R2\n    US --&gt; R3\n    US --&gt; R4&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="n1XCCe03YFBWEiG2kH7H-90">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SCÉNARIO 4 : Gérer une crise d&#39;asthme" mermaidId="n:COL4" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-72">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-90" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1685" width="1014" x="910" y="60" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:COL4" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-91">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-90" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1097" width="200" x="1677" y="503" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 4 : Clôture &amp; Historique&#xa;Finir la crise arrête le chrono et&#xa;enregistre la session complète." mermaidId="n:R4" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 4 : Clôture &amp; Historique&#xa;Finir la crise arrête le chrono et&#xa;enregistre la session complète." id="n1XCCe03YFBWEiG2kH7H-92">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-91" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="213" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 4.1 (Fin normale)&#xa;Given : Une crise dure depuis 06 min 30 s&#xa;When : Le patient clique sur &#39;Fin de crise&#39;&#xa;Then : Le chrono s&#39;arrête à 06:30 et la session&#xa;est enregistrée dans l&#39;historique." mermaidId="n:EX4_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 4.1 (Fin normale)&#xa;Given : Une crise dure depuis 06 min 30 s&#xa;When : Le patient clique sur &#39;Fin de crise&#39;&#xa;Then : Le chrono s&#39;arrête à 06:30 et la session&#xa;est enregistrée dans l&#39;historique." id="n1XCCe03YFBWEiG2kH7H-93">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-91" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="261" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 4.2 (Fermeture app)&#xa;Given : Une crise est en cours&#xa;When : L&#39;application est fermée ou en arrière-plan&#xa;Then : Le chrono continue de tourner." mermaidId="n:EX4_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 4.2 (Fermeture app)&#xa;Given : Une crise est en cours&#xa;When : L&#39;application est fermée ou en arrière-plan&#xa;Then : Le chrono continue de tourner." id="n1XCCe03YFBWEiG2kH7H-94">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-91" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="255" width="152" x="24" y="603" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 4&#xa;Faut-il une confirmation avant de clôturer&#xa;pour éviter un appui accidentel ?" mermaidId="n:Q4" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 4&#xa;Faut-il une confirmation avant de clôturer&#xa;pour éviter un appui accidentel ?" id="n1XCCe03YFBWEiG2kH7H-95">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-91" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="24" y="882" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R4-&gt;EX4_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-96">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-91" source="n1XCCe03YFBWEiG2kH7H-92" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-93">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX4_1-&gt;EX4_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-97">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-91" source="n1XCCe03YFBWEiG2kH7H-93" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-94">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX4_2-&gt;Q4#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-98">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-91" source="n1XCCe03YFBWEiG2kH7H-94" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-95">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:COL3" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-99">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-90" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1225" width="200" x="1437" y="503" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 3 : Saisie des soins &amp; symptômes&#xa;Le patient peut renseigner traitements,&#xa;symptômes/sévérité et causes possibles." mermaidId="n:R3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 3 : Saisie des soins &amp; symptômes&#xa;Le patient peut renseigner traitements,&#xa;symptômes/sévérité et causes possibles." id="n1XCCe03YFBWEiG2kH7H-100">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-99" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 3.1 (Saisie complète)&#xa;Given : La session crise est ouverte&#xa;When : Il sélectionne &#39;Ventoline (2 bouffées)&#39;,&#xa;&#39;Sifflement (Sévère)&#39; et &#39;Pollen&#39;&#xa;Then : Les données sont liées à la session." mermaidId="n:EX3_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 3.1 (Saisie complète)&#xa;Given : La session crise est ouverte&#xa;When : Il sélectionne &#39;Ventoline (2 bouffées)&#39;,&#xa;&#39;Sifflement (Sévère)&#39; et &#39;Pollen&#39;&#xa;Then : Les données sont liées à la session." id="n1XCCe03YFBWEiG2kH7H-101">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-99" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="382" width="152" x="24" y="282" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 3.2 (Saisie partielle)&#xa;Given : Le patient est en détresse respiratoire&#xa;When : Il renseigne uniquement son traitement&#xa;Then : L&#39;application accepte la saisie partielle." mermaidId="n:EX3_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 3.2 (Saisie partielle)&#xa;Given : Le patient est en détresse respiratoire&#xa;When : Il renseigne uniquement son traitement&#xa;Then : L&#39;application accepte la saisie partielle." id="n1XCCe03YFBWEiG2kH7H-102">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-99" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="688" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 3&#xa;La saisie doit-elle être autorisée&#xa;après la clôture de la crise (à froid) ?" mermaidId="n:Q3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 3&#xa;La saisie doit-elle être autorisée&#xa;après la clôture de la crise (à froid) ?" id="n1XCCe03YFBWEiG2kH7H-103">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-99" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="24" y="1029" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R3-&gt;EX3_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-104">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-99" source="n1XCCe03YFBWEiG2kH7H-100" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-101">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX3_1-&gt;EX3_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-105">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-99" source="n1XCCe03YFBWEiG2kH7H-101" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-102">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX3_2-&gt;Q3#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-106">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-99" source="n1XCCe03YFBWEiG2kH7H-102" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-103">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:COL2" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-107">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-90" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1161" width="200" x="1197" y="503" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 2 : Alerte d&#39;urgence&#xa;Le patient peut envoyer un message&#xa;pré-rédigé à son contact ou aux secours." mermaidId="n:R2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 2 : Alerte d&#39;urgence&#xa;Le patient peut envoyer un message&#xa;pré-rédigé à son contact ou aux secours." id="n1XCCe03YFBWEiG2kH7H-108">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-107" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 2.1 (Personne de confiance)&#xa;Given : Une session crise est active et un contact est défini&#xa;When : Le patient clique sur &#39;Alerter mon proche&#39;&#xa;Then : Un SMS auto avec position GPS est envoyé." mermaidId="n:EX2_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 2.1 (Personne de confiance)&#xa;Given : Une session crise est active et un contact est défini&#xa;When : Le patient clique sur &#39;Alerter mon proche&#39;&#xa;Then : Un SMS auto avec position GPS est envoyé." id="n1XCCe03YFBWEiG2kH7H-109">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-107" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="360" width="152" x="24" y="240" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 2.2 (Appel/SMS Secours)&#xa;Given : Le chrono dépasse 5 min sans amélioration&#xa;When : Le patient valide l&#39;alerte secours&#xa;Then : L&#39;appel/SMS au 15 ou 112 est déclenché." mermaidId="n:EX2_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 2.2 (Appel/SMS Secours)&#xa;Given : Le chrono dépasse 5 min sans amélioration&#xa;When : Le patient valide l&#39;alerte secours&#xa;Then : L&#39;appel/SMS au 15 ou 112 est déclenché." id="n1XCCe03YFBWEiG2kH7H-110">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-107" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="624" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 2&#xa;Comment gérer l&#39;envoi si le patient&#xa;n&#39;a pas de réseau mobile ou de GPS ?" mermaidId="n:Q2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 2&#xa;Comment gérer l&#39;envoi si le patient&#xa;n&#39;a pas de réseau mobile ou de GPS ?" id="n1XCCe03YFBWEiG2kH7H-111">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-107" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="24" y="966" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R2-&gt;EX2_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-112">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-107" source="n1XCCe03YFBWEiG2kH7H-108" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-109">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX2_1-&gt;EX2_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-113">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-107" source="n1XCCe03YFBWEiG2kH7H-109" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-110">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX2_2-&gt;Q2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-114">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-107" source="n1XCCe03YFBWEiG2kH7H-110" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-111">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:COL1" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-115">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-90" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1161" width="200" x="957" y="503" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 1 : Déclenchement immédiat&#xa;Le déclenchement lance automatiquement&#xa;le chrono et affiche les consignes." mermaidId="n:R1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 1 : Déclenchement immédiat&#xa;Le déclenchement lance automatiquement&#xa;le chrono et affiche les consignes." id="n1XCCe03YFBWEiG2kH7H-116">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-115" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 1.1 (Nominal)&#xa;Given : Le patient est sur l&#39;écran d&#39;accueil&#xa;When : Il appuie sur &#39;Mode Crise&#39;&#xa;Then : Une session crise démarre, le chrono part&#xa;de 00:00 et les consignes s&#39;affichent." mermaidId="n:EX1_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 1.1 (Nominal)&#xa;Given : Le patient est sur l&#39;écran d&#39;accueil&#xa;When : Il appuie sur &#39;Mode Crise&#39;&#xa;Then : Une session crise démarre, le chrono part&#xa;de 00:00 et les consignes s&#39;affichent." id="n1XCCe03YFBWEiG2kH7H-117">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-115" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="282" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 1.2 (Doublon)&#xa;Given : Une session de crise est déjà active&#xa;When : Le patient rappuie sur &#39;Mode Crise&#39;&#xa;Then : La session en cours reste affichée&#xa;sans réinitialiser le chronomètre." mermaidId="n:EX1_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 1.2 (Doublon)&#xa;Given : Une session de crise est déjà active&#xa;When : Le patient rappuie sur &#39;Mode Crise&#39;&#xa;Then : La session en cours reste affichée&#xa;sans réinitialiser le chronomètre." id="n1XCCe03YFBWEiG2kH7H-118">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-115" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="624" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 1&#xa;Que faire si le patient est trop essoufflé ?&#xa;(Déclenchement vocal ou widget verrouillé ?)" mermaidId="n:Q1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 1&#xa;Que faire si le patient est trop essoufflé ?&#xa;(Déclenchement vocal ou widget verrouillé ?)" id="n1XCCe03YFBWEiG2kH7H-119">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-115" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="24" y="966" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R1-&gt;EX1_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-120">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-115" source="n1XCCe03YFBWEiG2kH7H-116" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-117">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX1_1-&gt;EX1_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-121">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-115" source="n1XCCe03YFBWEiG2kH7H-117" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-118">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX1_2-&gt;Q1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-122">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-115" source="n1XCCe03YFBWEiG2kH7H-118" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-119">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟨 USER STORY&#xa;En tant que patient asthmatique,&#xa;je veux déclencher un mode crise avec chrono,&#xa;consignes, alerte rapide et journalisation&#xa;afin d&#39;être guidé et suivi en urgence." mermaidId="n:US" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟨 USER STORY&#xa;En tant que patient asthmatique,&#xa;je veux déclencher un mode crise avec chrono,&#xa;consignes, alerte rapide et journalisation&#xa;afin d&#39;être guidé et suivi en urgence." id="n1XCCe03YFBWEiG2kH7H-123">
+          <mxCell parent="n1XCCe03YFBWEiG2kH7H-90" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="1341" y="115" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US-&gt;R1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.24;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-124">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-90" source="n1XCCe03YFBWEiG2kH7H-123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.24;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-116">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1377" y="453" />
+                <mxPoint x="1057" y="453" />
+                <mxPoint x="1057" y="493" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US-&gt;R2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.41;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-125">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-90" source="n1XCCe03YFBWEiG2kH7H-123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.41;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-108">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1404" y="473" />
+                <mxPoint x="1297" y="473" />
+                <mxPoint x="1297" y="493" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US-&gt;R3#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.59;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-126">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-90" source="n1XCCe03YFBWEiG2kH7H-123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.59;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-100">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1430" y="473" />
+                <mxPoint x="1537" y="473" />
+                <mxPoint x="1537" y="493" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US-&gt;R4#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.76;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="n1XCCe03YFBWEiG2kH7H-127">
+          <mxCell edge="1" parent="n1XCCe03YFBWEiG2kH7H-90" source="n1XCCe03YFBWEiG2kH7H-123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.76;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="n1XCCe03YFBWEiG2kH7H-92">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1457" y="453" />
+                <mxPoint x="1777" y="453" />
+                <mxPoint x="1777" y="493" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TB\n    %% Couleurs standard Example Mapping\n    classDef story fill:#FFF59D,stroke:#FBC02D,color:#000,stroke-width:2px,font-weight:bold;\n    classDef rule fill:#90CAF9,stroke:#1976D2,color:#000,stroke-width:2px,font-weight:bold;\n    classDef example fill:#A5D6A7,stroke:#388E3C,color:#000,stroke-width:1.5px;\n    classDef question fill:#EF9A9A,stroke:#D32F2F,color:#000,stroke-width:2px,stroke-dasharray: 5 5;\n\n    %% =========================================================\n    %% STORY 1 : PARTAGER SES DONNÉES MÉDICALES\n    %% =========================================================\n    subgraph S1 [\&quot;SCÉNARIO 1 : Partager ses données médicales\&quot;]\n        direction TB\n        US1[\&quot;🟨 USER STORY 1&lt;br/&gt;En tant que patient, je veux télécharger un PDF de mes données&lt;br/&gt;médicales et de mon historique et l&#39;envoyer à ma personne de&lt;br/&gt;confiance afin de faciliter mon suivi médical.\&quot;]:::story\n\n        subgraph S1_C1 [\&quot; \&quot;]\n            direction TB\n            R1_1[\&quot;🟦 RULE 1.1 : Génération et téléchargement PDF&lt;br/&gt;Le PDF compile le profil médical et l&#39;historique complet.\&quot;]:::rule\n            EX1_1[\&quot;🟩 EXEMPLE 1.1&lt;br/&gt;Given : Le patient a un profil et un historique&lt;br/&gt;When : Il clique sur &#39;Télécharger mon PDF&#39;&lt;br/&gt;Then : Un fichier PDF lisible est généré et téléchargé.\&quot;]:::example\n            Q1_1[\&quot;🟥 QUESTION 1.1&lt;br/&gt;Peut-on filtrer la période de l&#39;historique&lt;br/&gt;(ex: 30 derniers jours) avant l&#39;export ?\&quot;]:::question\n            R1_1 --&gt; EX1_1 --&gt; Q1_1\n        end\n\n        subgraph S1_C2 [\&quot; \&quot;]\n            direction TB\n            R1_2[\&quot;🟦 RULE 1.2 : Envoi direct à la personne de confiance&lt;br/&gt;Le PDF peut être envoyé directement au contact enregistré.\&quot;]:::rule\n            EX1_2A[\&quot;🟩 EXEMPLE 1.2a (Contact présent)&lt;br/&gt;Given : Une personne de confiance est enregistrée&lt;br/&gt;When : Le patient clique sur &#39;Envoyer à mon proche&#39;&lt;br/&gt;Then : Le PDF est transmis au contact.\&quot;]:::example\n            EX1_2B[\&quot;🟩 EXEMPLE 1.2b (Contact absent)&lt;br/&gt;Given : Aucune personne de confiance n&#39;est définie&lt;br/&gt;When : Le patient clique sur &#39;Envoyer à mon proche&#39;&lt;br/&gt;Then : L&#39;app invite à renseigner un contact.\&quot;]:::example\n            Q1_2[\&quot;🟥 QUESTION 1.2&lt;br/&gt;Quel canal d&#39;envoi utiliser ?&lt;br/&gt;(Email automatique, feuille de partage native OS ?)\&quot;]:::question\n            R1_2 --&gt; EX1_2A --&gt; EX1_2B --&gt; Q1_2\n        end\n\n        US1 --&gt; R1_1\n        US1 --&gt; R1_2\n    end\n\n    %% =========================================================\n    %% STORY 2 : REMPLIR SON PROFIL MÉDICAL\n    %% =========================================================\n    subgraph S2 [\&quot;SCÉNARIO 2 : Remplir son profil médical\&quot;]\n        direction TB\n        US2[\&quot;🟨 USER STORY 2&lt;br/&gt;En tant que patient, je veux renseigner et enregistrer mon profil&lt;br/&gt;médical ainsi que mon contact de confiance afin de centraliser&lt;br/&gt;mes informations vitales.\&quot;]:::story\n\n        subgraph S2_C1 [\&quot; \&quot;]\n            direction TB\n            R2_1[\&quot;🟦 RULE 2.1 : Saisie et sauvegarde du profil médical&lt;br/&gt;Le patient peut créer et mettre à jour son profil médical.\&quot;]:::rule\n            EX2_1[\&quot;🟩 EXEMPLE 2.1&lt;br/&gt;Given : Le patient est sur l&#39;écran &#39;Mon Profil&#39;&lt;br/&gt;When : Il saisit ses traitements de fond et allergies et valide&lt;br/&gt;Then : Son profil médical est enregistré.\&quot;]:::example\n            Q2_1[\&quot;🟥 QUESTION 2.1&lt;br/&gt;Quels champs sont obligatoires vs facultatifs&lt;br/&gt;dans le profil médical ?\&quot;]:::question\n            R2_1 --&gt; EX2_1 --&gt; Q2_1\n        end\n\n        subgraph S2_C2 [\&quot; \&quot;]\n            direction TB\n            R2_2[\&quot;🟦 RULE 2.2 : Enregistrement du contact de confiance&lt;br/&gt;Le patient renseigne les coordonnées d&#39;un proche.\&quot;]:::rule\n            EX2_2[\&quot;🟩 EXEMPLE 2.2&lt;br/&gt;Given : Le patient saisit le nom et téléphone/email d&#39;un proche&lt;br/&gt;When : Il enregistre le contact&lt;br/&gt;Then : Le contact est lié au compte pour les alertes et exports.\&quot;]:::example\n            Q2_2[\&quot;🟥 QUESTION 2.2&lt;br/&gt;Le patient peut-il enregistrer plusieurs contacts&lt;br/&gt;de confiance ou un seul ?\&quot;]:::question\n            R2_2 --&gt; EX2_2 --&gt; Q2_2\n        end\n\n        US2 --&gt; R2_1\n        US2 --&gt; R2_2\n    end\n\n    %% =========================================================\n    %% STORY 3 : EFFECTUER SON SUIVI QUOTIDIEN\n    %% =========================================================\n    subgraph S3 [\&quot;SCÉNARIO 3 : Effectuer son suivi quotidien\&quot;]\n        direction TB\n        US3[\&quot;🟨 USER STORY 3&lt;br/&gt;En tant que patient, je veux remplir un formulaire quotidien&lt;br/&gt;(symptômes, traitements, expositions, commentaire) afin de&lt;br/&gt;suivre l&#39;évolution de mon asthme dans mon historique.\&quot;]:::story\n\n        subgraph S3_C1 [\&quot; \&quot;]\n            direction TB\n            R3_1[\&quot;🟦 RULE 3.1 : Saisie des indicateurs cliniques du jour&lt;br/&gt;Symptômes, traitements pris et facteurs d&#39;exposition.\&quot;]:::rule\n            EX3_1[\&quot;🟩 EXEMPLE 3.1&lt;br/&gt;Given : Le formulaire quotidien est ouvert&lt;br/&gt;When : Il coche &#39;Toux légère&#39;, &#39;Ventoline 1 bouffée&#39; et &#39;Pollution&#39;&lt;br/&gt;Then : Les données sont prêtes à être enregistrées.\&quot;]:::example\n            Q3_1[\&quot;🟥 QUESTION 3.1&lt;br/&gt;Que faire si le patient n&#39;a eu aucun symptôme&lt;br/&gt;ni traitement aujourd&#39;hui ? (Bouton &#39;RAS&#39; ?)\&quot;]:::question\n            R3_1 --&gt; EX3_1 --&gt; Q3_1\n        end\n\n        subgraph S3_C2 [\&quot; \&quot;]\n            direction TB\n            R3_2[\&quot;🟦 RULE 3.2 : Commentaire facultatif &amp; Historisation&lt;br/&gt;Le commentaire est optionnel et la validation archive la journée.\&quot;]:::rule\n            EX3_2A[\&quot;🟩 EXEMPLE 3.2a (Sans commentaire)&lt;br/&gt;Given : Les champs principaux sont remplis, commentaire vide&lt;br/&gt;When : Le patient clique sur &#39;Enregistrer&#39;&lt;br/&gt;Then : La saisie est ajoutée à l&#39;historique avec la date du jour.\&quot;]:::example\n            EX3_2B[\&quot;🟩 EXEMPLE 3.2b (Avec commentaire)&lt;br/&gt;Given : Le patient ajoute &#39;Séance de sport intense ce matin&#39;&lt;br/&gt;When : Il clique sur &#39;Enregistrer&#39;&lt;br/&gt;Then : Le commentaire est sauvegardé avec la fiche du jour.\&quot;]:::example\n            Q3_2[\&quot;🟥 QUESTION 3.2&lt;br/&gt;Peut-on remplir plusieurs suivis sur une même&lt;br/&gt;journée ou modifier une saisie passée ?\&quot;]:::question\n            R3_2 --&gt; EX3_2A --&gt; EX3_2B --&gt; Q3_2\n        end\n\n        US3 --&gt; R3_1\n        US3 --&gt; R3_2\n    end&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="H0XwcqoyVQdjhnVMlqyj-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="SCÉNARIO 3 : Effectuer son suivi quotidien" mermaidId="n:S3" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FEF2F2;strokeColor=#F87171;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="SCÉNARIO 3 : Effectuer son suivi quotidien" id="H0XwcqoyVQdjhnVMlqyj-2">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-1" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FEF2F2;strokeColor=#F87171;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1685" width="498" x="330" y="52" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:S3_C2" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#EEF2FF;strokeColor=#818CF8;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-3">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-2" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#EEF2FF;strokeColor=#818CF8;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1182" width="200" x="24" y="478" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 3.2 : Commentaire facultatif &amp; Historisation&#xa;Le commentaire est optionnel et la validation archive la journée." mermaidId="n:R3_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 3.2 : Commentaire facultatif &amp; Historisation&#xa;Le commentaire est optionnel et la validation archive la journée." id="H0XwcqoyVQdjhnVMlqyj-4">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="213" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 3.2a (Sans commentaire)&#xa;Given : Les champs principaux sont remplis, commentaire vide&#xa;When : Le patient clique sur &#39;Enregistrer&#39;&#xa;Then : La saisie est ajoutée à l&#39;historique avec la date du jour." mermaidId="n:EX3_2A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 3.2a (Sans commentaire)&#xa;Given : Les champs principaux sont remplis, commentaire vide&#xa;When : Le patient clique sur &#39;Enregistrer&#39;&#xa;Then : La saisie est ajoutée à l&#39;historique avec la date du jour." id="H0XwcqoyVQdjhnVMlqyj-5">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-3" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="360" width="152" x="24" y="261" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 3.2b (Avec commentaire)&#xa;Given : Le patient ajoute &#39;Séance de sport intense ce matin&#39;&#xa;When : Il clique sur &#39;Enregistrer&#39;&#xa;Then : Le commentaire est sauvegardé avec la fiche du jour." mermaidId="n:EX3_2B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 3.2b (Avec commentaire)&#xa;Given : Le patient ajoute &#39;Séance de sport intense ce matin&#39;&#xa;When : Il clique sur &#39;Enregistrer&#39;&#xa;Then : Le commentaire est sauvegardé avec la fiche du jour." id="H0XwcqoyVQdjhnVMlqyj-6">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-3" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="645" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 3.2&#xa;Peut-on remplir plusieurs suivis sur une même&#xa;journée ou modifier une saisie passée ?" mermaidId="n:Q3_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 3.2&#xa;Peut-on remplir plusieurs suivis sur une même&#xa;journée ou modifier une saisie passée ?" id="H0XwcqoyVQdjhnVMlqyj-7">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="24" y="987" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R3_2-&gt;EX3_2A#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-8">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-3" source="H0XwcqoyVQdjhnVMlqyj-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX3_2A-&gt;EX3_2B#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-9">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-3" source="H0XwcqoyVQdjhnVMlqyj-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX3_2B-&gt;Q3_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-10">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-3" source="H0XwcqoyVQdjhnVMlqyj-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-7">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:S3_C1" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FEFCE8;strokeColor=#FACC15;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-11">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-2" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FEFCE8;strokeColor=#FACC15;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="777" width="200" x="274" y="478" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 3.1 : Saisie des indicateurs cliniques du jour&#xa;Symptômes, traitements pris et facteurs d&#39;exposition." mermaidId="n:R3_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 3.1 : Saisie des indicateurs cliniques du jour&#xa;Symptômes, traitements pris et facteurs d&#39;exposition." id="H0XwcqoyVQdjhnVMlqyj-12">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-11" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 3.1&#xa;Given : Le formulaire quotidien est ouvert&#xa;When : Il coche &#39;Toux légère&#39;, &#39;Ventoline 1 bouffée&#39; et &#39;Pollution&#39;&#xa;Then : Les données sont prêtes à être enregistrées." mermaidId="n:EX3_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 3.1&#xa;Given : Le formulaire quotidien est ouvert&#xa;When : Il coche &#39;Toux légère&#39;, &#39;Ventoline 1 bouffée&#39; et &#39;Pollution&#39;&#xa;Then : Les données sont prêtes à être enregistrées." id="H0XwcqoyVQdjhnVMlqyj-13">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-11" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="240" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 3.1&#xa;Que faire si le patient n&#39;a eu aucun symptôme&#xa;ni traitement aujourd&#39;hui ? (Bouton &#39;RAS&#39; ?)" mermaidId="n:Q3_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 3.1&#xa;Que faire si le patient n&#39;a eu aucun symptôme&#xa;ni traitement aujourd&#39;hui ? (Bouton &#39;RAS&#39; ?)" id="H0XwcqoyVQdjhnVMlqyj-14">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-11" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="24" y="581" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R3_1-&gt;EX3_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-15">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-11" source="H0XwcqoyVQdjhnVMlqyj-12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-13">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX3_1-&gt;Q3_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-16">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-11" source="H0XwcqoyVQdjhnVMlqyj-13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟨 USER STORY 3&#xa;En tant que patient, je veux remplir un formulaire quotidien&#xa;(symptômes, traitements, expositions, commentaire) afin de&#xa;suivre l&#39;évolution de mon asthme dans mon historique." mermaidId="n:US3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟨 USER STORY 3&#xa;En tant que patient, je veux remplir un formulaire quotidien&#xa;(symptômes, traitements, expositions, commentaire) afin de&#xa;suivre l&#39;évolution de mon asthme dans mon historique." id="H0XwcqoyVQdjhnVMlqyj-17">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-2" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="360" width="152" x="173" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US3-&gt;R3_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.64;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-18">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-2" source="H0XwcqoyVQdjhnVMlqyj-17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.64;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-12">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="271" y="438" />
+                <mxPoint x="374" y="438" />
+                <mxPoint x="374" y="468" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US3-&gt;R3_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.36;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-19">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-2" source="H0XwcqoyVQdjhnVMlqyj-17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.36;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="227" y="438" />
+                <mxPoint x="124" y="438" />
+                <mxPoint x="124" y="468" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="SCÉNARIO 2 : Remplir son profil médical" mermaidId="n:S2" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="SCÉNARIO 2 : Remplir son profil médical" id="H0XwcqoyVQdjhnVMlqyj-20">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-1" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1215" width="498" x="-250" y="52" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:S2_C2" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F5F3FF;strokeColor=#A78BFA;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-21">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-20" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F5F3FF;strokeColor=#A78BFA;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="777" width="200" x="24" y="415" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 2.2 : Enregistrement du contact de confiance&#xa;Le patient renseigne les coordonnées d&#39;un proche." mermaidId="n:R2_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 2.2 : Enregistrement du contact de confiance&#xa;Le patient renseigne les coordonnées d&#39;un proche." id="H0XwcqoyVQdjhnVMlqyj-22">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-21" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 2.2&#xa;Given : Le patient saisit le nom et téléphone/email d&#39;un proche&#xa;When : Il enregistre le contact&#xa;Then : Le contact est lié au compte pour les alertes et exports." mermaidId="n:EX2_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 2.2&#xa;Given : Le patient saisit le nom et téléphone/email d&#39;un proche&#xa;When : Il enregistre le contact&#xa;Then : Le contact est lié au compte pour les alertes et exports." id="H0XwcqoyVQdjhnVMlqyj-23">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-21" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="240" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 2.2&#xa;Le patient peut-il enregistrer plusieurs contacts&#xa;de confiance ou un seul ?" mermaidId="n:Q2_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 2.2&#xa;Le patient peut-il enregistrer plusieurs contacts&#xa;de confiance ou un seul ?" id="H0XwcqoyVQdjhnVMlqyj-24">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-21" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="24" y="581" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R2_2-&gt;EX2_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-25">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-21" source="H0XwcqoyVQdjhnVMlqyj-22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-23">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX2_2-&gt;Q2_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-26">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-21" source="H0XwcqoyVQdjhnVMlqyj-23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-24">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:S2_C1" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDF4;strokeColor=#4ADE80;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-27">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-20" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDF4;strokeColor=#4ADE80;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="756" width="200" x="274" y="415" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 2.1 : Saisie et sauvegarde du profil médical&#xa;Le patient peut créer et mettre à jour son profil médical." mermaidId="n:R2_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 2.1 : Saisie et sauvegarde du profil médical&#xa;Le patient peut créer et mettre à jour son profil médical." id="H0XwcqoyVQdjhnVMlqyj-28">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 2.1&#xa;Given : Le patient est sur l&#39;écran &#39;Mon Profil&#39;&#xa;When : Il saisit ses traitements de fond et allergies et valide&#xa;Then : Son profil médical est enregistré." mermaidId="n:EX2_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 2.1&#xa;Given : Le patient est sur l&#39;écran &#39;Mon Profil&#39;&#xa;When : Il saisit ses traitements de fond et allergies et valide&#xa;Then : Son profil médical est enregistré." id="H0XwcqoyVQdjhnVMlqyj-29">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-27" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="297" width="152" x="24" y="240" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 2.1&#xa;Quels champs sont obligatoires vs facultatifs&#xa;dans le profil médical ?" mermaidId="n:Q2_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 2.1&#xa;Quels champs sont obligatoires vs facultatifs&#xa;dans le profil médical ?" id="H0XwcqoyVQdjhnVMlqyj-30">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="24" y="560" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R2_1-&gt;EX2_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-31">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-27" source="H0XwcqoyVQdjhnVMlqyj-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-29">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX2_1-&gt;Q2_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-32">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-27" source="H0XwcqoyVQdjhnVMlqyj-29" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-30">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟨 USER STORY 2&#xa;En tant que patient, je veux renseigner et enregistrer mon profil&#xa;médical ainsi que mon contact de confiance afin de centraliser&#xa;mes informations vitales." mermaidId="n:US2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟨 USER STORY 2&#xa;En tant que patient, je veux renseigner et enregistrer mon profil&#xa;médical ainsi que mon contact de confiance afin de centraliser&#xa;mes informations vitales." id="H0XwcqoyVQdjhnVMlqyj-33">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-20" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="297" width="152" x="173" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US2-&gt;R2_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.64;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-34">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-20" source="H0XwcqoyVQdjhnVMlqyj-33" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.64;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-28">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="271" y="375" />
+                <mxPoint x="374" y="375" />
+                <mxPoint x="374" y="405" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US2-&gt;R2_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.36;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-35">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-20" source="H0XwcqoyVQdjhnVMlqyj-33" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.36;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-22">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="227" y="375" />
+                <mxPoint x="124" y="375" />
+                <mxPoint x="124" y="405" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="SCÉNARIO 1 : Partager ses données médicales" mermaidId="n:S1" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="SCÉNARIO 1 : Partager ses données médicales" id="H0XwcqoyVQdjhnVMlqyj-36">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-1" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1598" width="498" x="-810" y="52" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:S1_C2" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-37">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-36" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1160" width="200" x="24" y="415" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 1.2 : Envoi direct à la personne de confiance&#xa;Le PDF peut être envoyé directement au contact enregistré." mermaidId="n:R1_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 1.2 : Envoi direct à la personne de confiance&#xa;Le PDF peut être envoyé directement au contact enregistré." id="H0XwcqoyVQdjhnVMlqyj-38">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-37" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="213" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 1.2a (Contact présent)&#xa;Given : Une personne de confiance est enregistrée&#xa;When : Le patient clique sur &#39;Envoyer à mon proche&#39;&#xa;Then : Le PDF est transmis au contact." mermaidId="n:EX1_2A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 1.2a (Contact présent)&#xa;Given : Une personne de confiance est enregistrée&#xa;When : Le patient clique sur &#39;Envoyer à mon proche&#39;&#xa;Then : Le PDF est transmis au contact." id="H0XwcqoyVQdjhnVMlqyj-39">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-37" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="261" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 1.2b (Contact absent)&#xa;Given : Aucune personne de confiance n&#39;est définie&#xa;When : Le patient clique sur &#39;Envoyer à mon proche&#39;&#xa;Then : L&#39;app invite à renseigner un contact." mermaidId="n:EX1_2B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 1.2b (Contact absent)&#xa;Given : Aucune personne de confiance n&#39;est définie&#xa;When : Le patient clique sur &#39;Envoyer à mon proche&#39;&#xa;Then : L&#39;app invite à renseigner un contact." id="H0XwcqoyVQdjhnVMlqyj-40">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-37" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="318" width="152" x="24" y="603" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 1.2&#xa;Quel canal d&#39;envoi utiliser ?&#xa;(Email automatique, feuille de partage native OS ?)" mermaidId="n:Q1_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 1.2&#xa;Quel canal d&#39;envoi utiliser ?&#xa;(Email automatique, feuille de partage native OS ?)" id="H0XwcqoyVQdjhnVMlqyj-41">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-37" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="24" y="944" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R1_2-&gt;EX1_2A#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-42">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-37" source="H0XwcqoyVQdjhnVMlqyj-38" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-39">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX1_2A-&gt;EX1_2B#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-43">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-37" source="H0XwcqoyVQdjhnVMlqyj-39" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-40">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX1_2B-&gt;Q1_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-44">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-37" source="H0XwcqoyVQdjhnVMlqyj-40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-41">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="n:S1_C1" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-45">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-36" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="736" width="200" x="274" y="415" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟦 RULE 1.1 : Génération et téléchargement PDF&#xa;Le PDF compile le profil médical et l&#39;historique complet." mermaidId="n:R1_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟦 RULE 1.1 : Génération et téléchargement PDF&#xa;Le PDF compile le profil médical et l&#39;historique complet." id="H0XwcqoyVQdjhnVMlqyj-46">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-45" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="24" y="24" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 EXEMPLE 1.1&#xa;Given : Le patient a un profil et un historique&#xa;When : Il clique sur &#39;Télécharger mon PDF&#39;&#xa;Then : Un fichier PDF lisible est généré et téléchargé." mermaidId="n:EX1_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="🟩 EXEMPLE 1.1&#xa;Given : Le patient a un profil et un historique&#xa;When : Il clique sur &#39;Télécharger mon PDF&#39;&#xa;Then : Un fichier PDF lisible est généré et téléchargé." id="H0XwcqoyVQdjhnVMlqyj-47">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-45" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="277" width="152" x="24" y="240" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 QUESTION 1.1&#xa;Peut-on filtrer la période de l&#39;historique&#xa;(ex: 30 derniers jours) avant l&#39;export ?" mermaidId="n:Q1_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="🟥 QUESTION 1.1&#xa;Peut-on filtrer la période de l&#39;historique&#xa;(ex: 30 derniers jours) avant l&#39;export ?" id="H0XwcqoyVQdjhnVMlqyj-48">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-45" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="24" y="540" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:R1_1-&gt;EX1_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-49">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-45" source="H0XwcqoyVQdjhnVMlqyj-46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-47">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EX1_1-&gt;Q1_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-50">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-45" source="H0XwcqoyVQdjhnVMlqyj-47" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-48">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟨 USER STORY 1&#xa;En tant que patient, je veux télécharger un PDF de mes données&#xa;médicales et de mon historique et l&#39;envoyer à ma personne de&#xa;confiance afin de faciliter mon suivi médical." mermaidId="n:US1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;" mermaidBaseValue="🟨 USER STORY 1&#xa;En tant que patient, je veux télécharger un PDF de mes données&#xa;médicales et de mon historique et l&#39;envoyer à ma personne de&#xa;confiance afin de faciliter mon suivi médical." id="H0XwcqoyVQdjhnVMlqyj-51">
+          <mxCell parent="H0XwcqoyVQdjhnVMlqyj-36" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontStyle=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="297" width="152" x="173" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US1-&gt;R1_1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.64;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-52">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-36" source="H0XwcqoyVQdjhnVMlqyj-51" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.64;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-46">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="271" y="375" />
+                <mxPoint x="374" y="375" />
+                <mxPoint x="374" y="405" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:US1-&gt;R1_2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.36;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="H0XwcqoyVQdjhnVMlqyj-53">
+          <mxCell edge="1" parent="H0XwcqoyVQdjhnVMlqyj-36" source="H0XwcqoyVQdjhnVMlqyj-51" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.36;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="H0XwcqoyVQdjhnVMlqyj-38">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="227" y="375" />
+                <mxPoint x="124" y="375" />
+                <mxPoint x="124" y="405" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
