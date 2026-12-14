@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="jzKNY3fY3Dfj8AhT3hOT">
-    <mxGraphModel dx="4385" dy="1948" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="6000" dy="2815" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -574,6 +574,176 @@
                 <mxPoint x="124" y="405" />
               </Array>
             </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;block-beta\n  columns 4\n  H1[\&quot;Scénario\&quot;]:1 H2[\&quot;ID\&quot;]:1 H3[\&quot;🟥 Question initiale\&quot;]:1 H4[\&quot;🟩 Réponse actée\&quot;]:1\n\n  S1_A[\&quot;S1 : Partager données\&quot;]:1\n  ID1_1[\&quot;Q1.1\&quot;]:1\n  Q1_1[\&quot;Peut-on filtrer la période de l&#39;historique (ex: 30 derniers jours) avant l&#39;export ?\&quot;]:1\n  A1_1[\&quot;Export complet par défaut + filtre de période optionnel (ex. 7j, 30j, 90j ou tout).\&quot;]:1\n\n  S1_B[\&quot;S1 : Partager données\&quot;]:1\n  ID1_2[\&quot;Q1.2\&quot;]:1\n  Q1_2[\&quot;Quel canal d&#39;envoi utiliser ? (Email automatique, feuille de partage native OS ?)\&quot;]:1\n  A1_2[\&quot;Feuille de partage native OS en priorité (mail, messagerie, etc.) et/ou e-mail.\&quot;]:1\n\n  S2_A[\&quot;S2 : Profil médical\&quot;]:1\n  ID2_1[\&quot;Q2.1\&quot;]:1\n  Q2_1[\&quot;Quels champs sont obligatoires vs facultatifs dans le profil médical ?\&quot;]:1\n  A2_1[\&quot;Infos essentielles/urgence obligatoires ; reste (allergies détaillées, traitements complémentaires, notes) facultatif.\&quot;]:1\n\n  S2_B[\&quot;S2 : Profil médical\&quot;]:1\n  ID2_2[\&quot;Q2.2\&quot;]:1\n  Q2_2[\&quot;Le patient peut-il enregistrer plusieurs contacts de confiance ou un seul ?\&quot;]:1\n  A2_2[\&quot;Jusqu&#39;à 2 contacts de confiance maximum (principal + secondaire).\&quot;]:1\n\n  S3_A[\&quot;S3 : Suivi quotidien\&quot;]:1\n  ID3_1[\&quot;Q3.1\&quot;]:1\n  Q3_1[\&quot;Que faire si le patient n&#39;a eu aucun symptôme ni traitement aujourd&#39;hui ? (Bouton &#39;RAS&#39; ?)\&quot;]:1\n  A3_1[\&quot;Bouton &#39;RAS&#39; pour enregistrer en un clic une journée sans symptôme ni traitement.\&quot;]:1\n\n  S3_B[\&quot;S3 : Suivi quotidien\&quot;]:1\n  ID3_2[\&quot;Q3.2\&quot;]:1\n  Q3_2[\&quot;Peut-on remplir plusieurs suivis sur une même journée ou modifier une saisie passée ?\&quot;]:1\n  A3_2[\&quot;Modification et suppression autorisées (avec message d&#39;avertissement avant suppression) ; saisie journalière consolidée ou horodatée selon besoin.\&quot;]:1\n\n  S4_A[\&quot;S4 : Gérer une crise\&quot;]:1\n  ID4_1[\&quot;Q4.1\&quot;]:1\n  Q4_1[\&quot;Que faire si le patient est trop essoufflé ? (Déclenchement vocal ou widget verrouillé ?)\&quot;]:1\n  A4_1[\&quot;Accès rapide / bouton crise très visible dès l&#39;accueil ; vocal ou widget en évolution V2 pour garder le MVP simple.\&quot;]:1\n\n  S4_B[\&quot;S4 : Gérer une crise\&quot;]:1\n  ID4_2[\&quot;Q4.2\&quot;]:1\n  Q4_2[\&quot;Comment gérer l&#39;envoi si le patient n&#39;a pas de réseau mobile ou de GPS ?\&quot;]:1\n  A4_2[\&quot;Pas de réseau : message clair + appel/SMS direct dès retour réseau. Pas de GPS : envoi sans GPS ou dernière position connue.\&quot;]:1\n\n  S4_C[\&quot;S4 : Gérer une crise\&quot;]:1\n  ID4_3[\&quot;Q4.3\&quot;]:1\n  Q4_3[\&quot;La saisie doit-elle être autorisée après la clôture de la crise (à froid) ?\&quot;]:1\n  A4_3[\&quot;Oui, ajout de complément/soin/note autorisé après clôture en distinguant la saisie pendant crise et à froid.\&quot;]:1\n\n  S4_D[\&quot;S4 : Gérer une crise\&quot;]:1\n  ID4_4[\&quot;Q4.4\&quot;]:1\n  Q4_4[\&quot;Faut-il une confirmation avant de clôturer pour éviter un appui accidentel ?\&quot;]:1\n  A4_4[\&quot;Oui, confirmation simple avant clôture pour éviter d&#39;arrêter le chrono par erreur.\&quot;]:1\n\n  style H1 fill:#90CAF9,stroke:#1976D2,stroke-width:2px,color:#000000\n  style H2 fill:#90CAF9,stroke:#1976D2,stroke-width:2px,color:#000000\n  style H3 fill:#90CAF9,stroke:#1976D2,stroke-width:2px,color:#000000\n  style H4 fill:#90CAF9,stroke:#1976D2,stroke-width:2px,color:#000000\n\n  style S1_A fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S1_B fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S2_A fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S2_B fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S3_A fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S3_B fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S4_A fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S4_B fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S4_C fill:#FFF59D,stroke:#FBC02D,color:#000000\n  style S4_D fill:#FFF59D,stroke:#FBC02D,color:#000000\n\n  style ID1_1 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID1_2 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID2_1 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID2_2 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID3_1 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID3_2 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID4_1 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID4_2 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID4_3 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n  style ID4_4 fill:#FFFFFF,stroke:#CBD5E0,color:#000000\n\n  style Q1_1 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q1_2 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q2_1 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q2_2 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q3_1 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q3_2 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q4_1 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q4_2 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q4_3 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n  style Q4_4 fill:#EF9A9A,stroke:#D32F2F,stroke-width:1.5px,color:#000000\n\n  style A1_1 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A1_2 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A2_1 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A2_2 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A3_1 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A3_2 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A4_1 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A4_2 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A4_3 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000\n  style A4_4 fill:#A5D6A7,stroke:#388E3C,stroke-width:1.5px,color:#000000&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="Nan0ZBrCj-5o-SgccPrG-49">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10 10 10 0;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Scénario" mermaidId="n:H1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Scénario" id="Nan0ZBrCj-5o-SgccPrG-50">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="170" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟥 Question&amp;nbsp;" mermaidId="n:H3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="🟥 Question initiale" id="Nan0ZBrCj-5o-SgccPrG-52">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="170" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="🟩 Réponse actée" mermaidId="n:H4" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="🟩 Réponse actée" id="Nan0ZBrCj-5o-SgccPrG-53">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#90CAF9;strokeColor=#1976D2;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="170" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S1 : Partager données" mermaidId="n:S1_A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S1 : Partager données" id="Nan0ZBrCj-5o-SgccPrG-54">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="218" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Peut-on filtrer la période de l&#39;historique (ex: 30 derniers jours) avant l&#39;export ?" mermaidId="n:Q1_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Peut-on filtrer la période de l&#39;historique (ex: 30 derniers jours) avant l&#39;export ?" id="Nan0ZBrCj-5o-SgccPrG-56">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="218" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Export complet par défaut + filtre de période optionnel (ex. 7j, 30j, 90j ou tout)." mermaidId="n:A1_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Export complet par défaut + filtre de période optionnel (ex. 7j, 30j, 90j ou tout)." id="Nan0ZBrCj-5o-SgccPrG-57">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="218" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S1 : Partager données" mermaidId="n:S1_B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S1 : Partager données" id="Nan0ZBrCj-5o-SgccPrG-58">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="266" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Quel canal d&#39;envoi utiliser ? (Email automatique, feuille de partage native OS ?)" mermaidId="n:Q1_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Quel canal d&#39;envoi utiliser ? (Email automatique, feuille de partage native OS ?)" id="Nan0ZBrCj-5o-SgccPrG-60">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="266" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Feuille de partage native OS en priorité (mail, messagerie, etc.) et/ou e-mail." mermaidId="n:A1_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Feuille de partage native OS en priorité (mail, messagerie, etc.) et/ou e-mail." id="Nan0ZBrCj-5o-SgccPrG-61">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="266" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S2 : Profil médical" mermaidId="n:S2_A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S2 : Profil médical" id="Nan0ZBrCj-5o-SgccPrG-62">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="314" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Quels champs sont obligatoires vs facultatifs dans le profil médical ?" mermaidId="n:Q2_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Quels champs sont obligatoires vs facultatifs dans le profil médical ?" id="Nan0ZBrCj-5o-SgccPrG-64">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="314" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Infos essentielles/urgence obligatoires ; reste (allergies détaillées, traitements complémentaires, notes) facultatif." mermaidId="n:A2_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Infos essentielles/urgence obligatoires ; reste (allergies détaillées, traitements complémentaires, notes) facultatif." id="Nan0ZBrCj-5o-SgccPrG-65">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="314" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S2 : Profil médical" mermaidId="n:S2_B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S2 : Profil médical" id="Nan0ZBrCj-5o-SgccPrG-66">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="362" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Le patient peut-il enregistrer plusieurs contacts de confiance ou un seul ?" mermaidId="n:Q2_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Le patient peut-il enregistrer plusieurs contacts de confiance ou un seul ?" id="Nan0ZBrCj-5o-SgccPrG-68">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="362" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Jusqu&#39;à 2 contacts de confiance maximum (principal + secondaire)." mermaidId="n:A2_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Jusqu&#39;à 2 contacts de confiance maximum (principal + secondaire)." id="Nan0ZBrCj-5o-SgccPrG-69">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="362" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S3 : Suivi quotidien" mermaidId="n:S3_A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S3 : Suivi quotidien" id="Nan0ZBrCj-5o-SgccPrG-70">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="410" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Que faire si le patient n&#39;a eu aucun symptôme ni traitement aujourd&#39;hui ? (Bouton &#39;RAS&#39; ?)" mermaidId="n:Q3_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Que faire si le patient n&#39;a eu aucun symptôme ni traitement aujourd&#39;hui ? (Bouton &#39;RAS&#39; ?)" id="Nan0ZBrCj-5o-SgccPrG-72">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="410" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Bouton &#39;RAS&#39; pour enregistrer en un clic une journée sans symptôme ni traitement." mermaidId="n:A3_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Bouton &#39;RAS&#39; pour enregistrer en un clic une journée sans symptôme ni traitement." id="Nan0ZBrCj-5o-SgccPrG-73">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="410" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S3 : Suivi quotidien" mermaidId="n:S3_B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S3 : Suivi quotidien" id="Nan0ZBrCj-5o-SgccPrG-74">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="458" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Peut-on remplir plusieurs suivis sur une même journée ou modifier une saisie passée ?" mermaidId="n:Q3_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Peut-on remplir plusieurs suivis sur une même journée ou modifier une saisie passée ?" id="Nan0ZBrCj-5o-SgccPrG-76">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="458" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Modification et suppression autorisées (avec message d&#39;avertissement avant suppression) ; saisie journalière consolidée ou horodatée selon besoin." mermaidId="n:A3_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Modification et suppression autorisées (avec message d&#39;avertissement avant suppression) ; saisie journalière consolidée ou horodatée selon besoin." id="Nan0ZBrCj-5o-SgccPrG-77">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="458" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S4 : Gérer une crise" mermaidId="n:S4_A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S4 : Gérer une crise" id="Nan0ZBrCj-5o-SgccPrG-78">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="506" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Que faire si le patient est trop essoufflé ? (Déclenchement vocal ou widget verrouillé ?)" mermaidId="n:Q4_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Que faire si le patient est trop essoufflé ? (Déclenchement vocal ou widget verrouillé ?)" id="Nan0ZBrCj-5o-SgccPrG-80">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="506" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Accès rapide / bouton crise très visible dès l&#39;accueil ; vocal ou widget en évolution V2 pour garder le MVP simple." mermaidId="n:A4_1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Accès rapide / bouton crise très visible dès l&#39;accueil ; vocal ou widget en évolution V2 pour garder le MVP simple." id="Nan0ZBrCj-5o-SgccPrG-81">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="506" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S4 : Gérer une crise" mermaidId="n:S4_B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S4 : Gérer une crise" id="Nan0ZBrCj-5o-SgccPrG-82">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="554" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Comment gérer l&#39;envoi si le patient n&#39;a pas de réseau mobile ou de GPS ?" mermaidId="n:Q4_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Comment gérer l&#39;envoi si le patient n&#39;a pas de réseau mobile ou de GPS ?" id="Nan0ZBrCj-5o-SgccPrG-84">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="554" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Pas de réseau : message clair + appel/SMS direct dès retour réseau. Pas de GPS : envoi sans GPS ou dernière position connue." mermaidId="n:A4_2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Pas de réseau : message clair + appel/SMS direct dès retour réseau. Pas de GPS : envoi sans GPS ou dernière position connue." id="Nan0ZBrCj-5o-SgccPrG-85">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="554" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S4 : Gérer une crise" mermaidId="n:S4_C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S4 : Gérer une crise" id="Nan0ZBrCj-5o-SgccPrG-86">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="602" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="La saisie doit-elle être autorisée après la clôture de la crise (à froid) ?" mermaidId="n:Q4_3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="La saisie doit-elle être autorisée après la clôture de la crise (à froid) ?" id="Nan0ZBrCj-5o-SgccPrG-88">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="602" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Oui, ajout de complément/soin/note autorisé après clôture en distinguant la saisie pendant crise et à froid." mermaidId="n:A4_3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Oui, ajout de complément/soin/note autorisé après clôture en distinguant la saisie pendant crise et à froid." id="Nan0ZBrCj-5o-SgccPrG-89">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="602" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="S4 : Gérer une crise" mermaidId="n:S4_D" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="S4 : Gérer une crise" id="Nan0ZBrCj-5o-SgccPrG-90">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=#FFF59D;strokeColor=#FBC02D;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="419" x="2125" y="650" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Faut-il une confirmation avant de clôturer pour éviter un appui accidentel ?" mermaidId="n:Q4_4" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Faut-il une confirmation avant de clôturer pour éviter un appui accidentel ?" id="Nan0ZBrCj-5o-SgccPrG-92">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#EF9A9A;strokeColor=#D32F2F;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="2549" y="650" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Oui, confirmation simple avant clôture pour éviter d&#39;arrêter le chrono par erreur." mermaidId="n:A4_4" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="Oui, confirmation simple avant clôture pour éviter d&#39;arrêter le chrono par erreur." id="Nan0ZBrCj-5o-SgccPrG-93">
+          <mxCell parent="Nan0ZBrCj-5o-SgccPrG-49" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#A5D6A7;strokeColor=#388E3C;fontColor=default;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="1089" x="3646" y="650" as="geometry" />
           </mxCell>
         </UserObject>
       </root>
