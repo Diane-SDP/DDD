@@ -15,6 +15,7 @@ Voici les différents fichiers disponibles :
 | `event-storming.drawio`      | Diagramme d'Event Storming : identification des événements métier, des commandes et des interactions du domaine.                    |
 | `example-mapping.drawio`     | Diagramme d'Example Mapping : exploration des règles métier à partir d'exemples concrets.                                           |
 | `ubiquitous-language.drawio` | Diagramme autour de l'Ubiquitous Language : définition et structuration du vocabulaire commun entre développeurs et experts métier. |
+| `ddd-tactique.drawio`        | Diagramme du DDD tactique : aggregat, entity, repository...                                                                         |
 
 ## 🛠️ Comment ouvrir les fichiers Draw\.io ?
 
